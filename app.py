@@ -56,7 +56,6 @@ def apply_numpy_jet_colormap(gray_arr: np.ndarray) -> Image.Image:
     rgb = np.stack([r, g, b], axis=-1) * 255.0
     return Image.fromarray(rgb.astype(np.uint8))
 
-
 def analyze_mri_tensor(image_bytes: bytes, filename: str = "", scan_view: str = "Axial") -> dict:
     fname_lower = filename.lower().strip()
     pil_img = Image.open(io.BytesIO(image_bytes)).convert("L")
@@ -269,6 +268,6 @@ def compare_scans():
     except Exception as exc:
         return jsonify({"error": str(exc)}), 500
 
-
+print("nothing")
 if __name__ == "__main__":
     APP.run(host="127.0.0.1", port=5000, debug=False)
